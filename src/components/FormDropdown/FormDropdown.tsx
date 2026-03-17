@@ -50,7 +50,7 @@ export function FormDropdown({
   return (
     <div className={`flex flex-col gap-2 ${className}`} ref={dropdownRef}>
       {label && (
-        <label className="text-[14px] font-medium leading-[20px] text-[var(--text-neutral-x-strong)]">
+        <label className={`text-[14px] font-medium leading-[20px] ${disabled ? 'text-[var(--text-neutral-weak)]' : 'text-[var(--text-neutral-x-strong)]'}`}>
           {label}
         </label>
       )}
@@ -62,14 +62,18 @@ export function FormDropdown({
           className={`
             flex items-center justify-between gap-4
             w-full h-10 pl-4 pr-3 py-2
-            bg-[var(--surface-neutral-white)]
+            ${disabled ? 'bg-[#F6F6F4]' : 'bg-[var(--surface-neutral-white)]'}
             border border-[var(--border-neutral-medium)]
             rounded-[var(--radius-xx-small)]
             text-[15px] leading-[22px]
-            ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}
+            ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}
             ${selectedOption ? 'text-[var(--text-neutral-strong)]' : 'text-[var(--text-neutral-weak)]'}
           `}
-          style={{ boxShadow: '1px 1px 0px 1px rgba(56,49,47,0.04)' }}
+          style={{
+            backgroundColor: disabled ? '#F6F6F4' : undefined,
+            borderColor: '#C6C2BF',
+            boxShadow: '1px 1px 0px 1px rgba(56,49,47,0.04)',
+          }}
         >
           <span className="flex-1 text-left truncate">
             {selectedOption?.label || placeholder}

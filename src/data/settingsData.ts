@@ -43,6 +43,27 @@ export interface Subscription {
   employees: number;
 }
 
+export interface CompanyOwnershipManager {
+  fullName: string;
+  title: string;
+  birthDate: string;
+  citizenshipStatus: 'us' | 'non-us';
+  ssn: string;
+  street1: string;
+  street2: string;
+  city: string;
+  state: string;
+  zip: string;
+  country: string;
+}
+
+export interface CompanyOwnershipInfo {
+  businessStructure: string;
+  companyFit: string;
+  ownershipControl: 'owners' | 'manager';
+  manager: CompanyOwnershipManager;
+}
+
 export const settingsNavItems: SettingsNavItem[] = [
   { id: 'account', label: 'Account', icon: 'wrench' },
   { id: 'access-levels', label: 'Access Levels', icon: 'lock' },
@@ -142,4 +163,23 @@ export const upgrades: Upgrade[] = [
 
 export const dataCenter = {
   location: 'Ohio',
+};
+
+export const companyOwnership: CompanyOwnershipInfo = {
+  businessStructure: 'llc',
+  companyFit: 'none',
+  ownershipControl: 'manager',
+  manager: {
+    fullName: 'Sydney Rasmussen',
+    title: 'CEO',
+    birthDate: '02/17/2001',
+    citizenshipStatus: 'us',
+    ssn: '123-45-6789',
+    street1: '42 Future Way',
+    street2: '',
+    city: 'Draper',
+    state: 'UT',
+    zip: '84020',
+    country: 'United States',
+  },
 };

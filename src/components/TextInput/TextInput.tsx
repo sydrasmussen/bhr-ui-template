@@ -48,7 +48,7 @@ export function TextInput({
   return (
     <div className={`flex flex-col gap-2 ${className}`} ref={type === 'date' ? containerRef : undefined}>
       {label && (
-        <label className="text-[14px] font-medium leading-[20px] text-[var(--text-neutral-x-strong)]">
+        <label className={`text-[14px] font-medium leading-[20px] ${disabled ? 'text-[var(--text-neutral-weak)]' : 'text-[var(--text-neutral-x-strong)]'}`}>
           {label}
         </label>
       )}
@@ -57,13 +57,17 @@ export function TextInput({
           className={`
             flex items-center gap-4
             ${isSmall ? 'h-8 px-4 py-2' : 'h-10 pl-4 pr-3 py-2'}
-            bg-[var(--surface-neutral-white)]
+            ${disabled ? 'bg-[#F6F6F4]' : 'bg-[var(--surface-neutral-white)]'}
             border border-[var(--border-neutral-medium)]
             ${isSmall ? 'rounded-full' : 'rounded-[var(--radius-xx-small)]'}
-            ${disabled ? 'opacity-60 cursor-not-allowed' : ''}
+            ${disabled ? 'cursor-not-allowed' : ''}
             ${inputClassName}
           `}
-          style={{ boxShadow: '1px 1px 0px 1px rgba(56,49,47,0.04)' }}
+          style={{
+            backgroundColor: disabled ? '#F6F6F4' : undefined,
+            borderColor: '#C6C2BF',
+            boxShadow: '1px 1px 0px 1px rgba(56,49,47,0.04)',
+          }}
         >
           {icon && (
             <Icon name={icon as any} size={16} className="text-[var(--icon-neutral-strong)] shrink-0" />
@@ -87,7 +91,7 @@ export function TextInput({
               type="button"
               onClick={() => !disabled && setIsDatePickerOpen(!isDatePickerOpen)}
               disabled={disabled}
-              className="flex items-center gap-2 h-full shrink-0 cursor-pointer"
+              className={`flex items-center gap-2 h-full shrink-0 ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
             >
               <div className="w-px h-full bg-[var(--border-neutral-medium)]" />
               <Icon name="calendar" size={16} className="text-[var(--icon-neutral-strong)]" />
